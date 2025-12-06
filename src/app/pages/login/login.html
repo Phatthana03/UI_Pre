@@ -1,0 +1,48 @@
+<div class="min-h-screen flex items-center justify-center bg-white text-black">
+    <form class="space-y-5">
+
+        <!-- User -->
+        <div class="flex items-center justify-end gap-3">
+            <label class="text-black text-sm font-medium text-right flex-shrink-0">
+                User
+            </label>
+            <input type="username" [(ngModel)]="username" name="username" class="w-80 p-2 rounded border border-gray-300 bg-white
+                       focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <!-- Password -->
+        <div class="flex items-center justify-end gap-3">
+            <label class="text-black text-sm font-medium text-right flex-shrink-0">
+                Password
+            </label>
+
+            <div class="relative w-80">
+
+                <input [type]="Show_Password ? 'text' : 'password'" [(ngModel)]="password" name="password" class="w-full p-2 rounded border border-gray-300 bg-white
+    focus:outline-none focus:ring-2 focus:ring-blue-500 pr-16" />
+
+                <!-- ปุ่ม icon แสดงเมื่อมีการกรอกรหัส -->
+                <button type="button" (click)="togglePassword()"
+                    class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-700"
+                    *ngIf="password && password.length > 0">
+                    <i class="fa fa-eye" *ngIf="!Show_Password"></i>
+                    <i class="fa fa-eye-slash" *ngIf="Show_Password"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="flex justify-end pr-16">
+            <button (click)="login()" type="submit"
+                class="w-64 py-2 bg-white border border-gray-400 text-black rounded-lg font-semibold">
+                ลงชื่อเข้าใช้งาน
+            </button>
+        </div>
+        <div class="flex justify-end pr-60">
+            <button (click)="go()" class="text-blue-800 hover:underline">
+                สมัครสมาชิก
+            </button>
+        </div>
+
+    </form>
+</div>
