@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthServices } from '../../services/auth';
 import { FormsModule } from '@angular/forms';
-import { NgIf } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { DataModelService } from '../../services/data';
 
 @Component({
@@ -10,7 +10,7 @@ import { DataModelService } from '../../services/data';
   standalone: true,
   templateUrl: './login.html',
   styleUrl: './login.css',
-  imports: [FormsModule, NgIf]
+  imports: [FormsModule, CommonModule]
 })
 export class LoginComponent {
 
